@@ -1,0 +1,9 @@
+# 跨平台转轮版运行/打包依赖（纯本地，不调用任何在线服务）
+PySide6-Essentials>=6.7; sys_platform == "win32"
+Pillow>=10.4
+docx2pdf>=0.1.8; sys_platform == "win32"
+python-docx>=1.1
+pypdf>=4.0
+reportlab>=4.0
+# 可选：想要更高的 PDF→Word 版面还原度，再额外安装（体积较大）
+# pdf2docx>=0.5.8

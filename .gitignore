@@ -1,0 +1,13 @@
+.build/
+*.app/
+.deps/
+.deps_*/
+.venv*/
+.wheels/
+__pycache__/
+*.pyc
+.DS_Store
+dist/
+build/
+*.spec
+*.zip
