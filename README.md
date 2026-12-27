@@ -1,8 +1,12 @@
-# 格式急救室
+# 格式急救室 · Format First Aid
 
-**复制文件，按下 Ctrl + `，选一个方向。** 转换结果保存在原文件旁边，重名时自动加上 (2)、(3)。转换在本机运行，无需账号或模型。
+复制文件，按下 Control 和反引号键，转到目标格式。在本机转换文档、图片或处理压缩包。
 
-<img src="docs/wheel.png" width="350" alt="格式急救室主转轮，选中 Word 转 PDF"> <img src="docs/more.png" width="350" alt="其他图片和文档格式">
+Copy a file and choose a conversion from a radial menu. Documents, images and archives stay on your computer. [English →](README.en.md)
+
+**[看转轮演示](https://qw7778821-lgtm.github.io/#format-firstaid)**　·　[Mac · Apple Silicon](https://github.com/qw7778821-lgtm/format-firstaid/releases/latest/download/FormatFirstAid-macOS-arm64.zip)　·　[Windows x64](https://github.com/qw7778821-lgtm/format-firstaid/releases/latest/download/FormatFirstAid.exe)
+
+[![复制文件，按下 Control 和反引号键，转到目标格式。在本机转换文档、图片或处理压缩包。](demo.gif)](https://qw7778821-lgtm.github.io/#format-firstaid)
 
 ## 第一次使用
 
@@ -66,3 +70,9 @@ GitHub Actions 在 macOS 和 Windows 先测试再构建，产物保存在对应�
 ## 许可
 
 项目源码使用 [MIT](LICENSE)。第三方组件适用各自许可。
+
+如果转轮替你省下了几次重复操作，欢迎点 Star。
+
+---
+
+[Flow Island · 灵境岛](https://github.com/qw7778821-lgtm/flow-island)　·　[Veil · 隐墨](https://github.com/qw7778821-lgtm/veil-desktop)　·　[QW Studio](https://qw7778821-lgtm.github.io/)　·　[MIT](LICENSE)
