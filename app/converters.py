@@ -180,7 +180,7 @@ def _docx_to_pdf_reportlab(src: Path, dest: Path) -> None:
     usable_w = a4w - 2 * 46
 
     def paragraph_flow(par):
-        text = "".join(run.text for run in par.runs) or par.text or ""
+        text = par.text or ""
         if not text.strip():
             return None
         style_name = (par.style.name if par.style is not None else "") or ""
@@ -201,10 +201,8 @@ def _docx_to_pdf_reportlab(src: Path, dest: Path) -> None:
     def table_flow(tbl: Table):
         rows = []
         max_cols = 1
-        for row in tbl.rows:
-            cells = []
-            for cell in row.cells:
-                cells.append(escape(cell.text).replace("\n", "<br/>"))
+        for row in base.docx_rows(tbl):
+            cells = [escape(value).replace("\n", "<br/>") for value in row]
             max_cols = max(max_cols, len(cells))
             rows.append(cells)
         if not rows:
@@ -279,7 +277,7 @@ def _check_pdf(src: Path, pdf: Path) -> None:
         raise ValueError("PDF 无页面")
     if src.suffix.lower() != ".docx":
         return
-    text = "".join(p.text for p in Document(src).paragraphs)
+    text = base.docx_text(Document(src))
     expected = set(re.findall(r"[一-鿿]", text))
     if expected:
         actual = set("".join(page.extract_text() or "" for page in reader.pages))

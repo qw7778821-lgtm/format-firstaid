@@ -76,3 +76,7 @@ GitHub Actions 在 macOS 和 Windows 先测试再构建，产物保存在对应�
 ---
 
 [Flow Island · 灵境岛](https://github.com/qw7778821-lgtm/flow-island)　·　[Veil · 隐墨](https://github.com/qw7778821-lgtm/veil-desktop)　·　[QW Studio](https://qw7778821-lgtm.github.io/)　·　[MIT](LICENSE)
+
+### 兼容重排的内容检查
+
+处理 DOCX 时，跨平台文本重排按正文顺序穿插段落和表格，保留超链接的可见文字。合并单元格只写一次内容，其余位置留空。嵌套表格按制表符和换行展开。Word 转 PDF 的兼容重排也保留这些文字，中文缺字检查覆盖表格。原始超链接的点击行为、合并边框、图片及分页仍请在原文中核对。macOS 的 textutil 原生文本转换路径未变。

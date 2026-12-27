@@ -279,16 +279,39 @@ def convert_image(src: Path, fmt: str, out_ext: str) -> Path:
         return publish(tmp, src.with_suffix(out_ext))
 
 
+def docx_rows(table):
+    """Emit merged content once and retain empty grid positions."""
+    seen = set()
+    for row in table.rows:
+        cells = [""] * getattr(row, "grid_cols_before", 0)
+        for cell in row.cells:
+            if cell._tc in seen:
+                cells.append("")
+            else:
+                seen.add(cell._tc)
+                cells.append(docx_text(cell))
+        cells.extend([""] * getattr(row, "grid_cols_after", 0))
+        yield cells
+
+
+def docx_text(container):
+    """Flatten paragraphs and tables in body order, including nested tables."""
+    from docx.table import Table
+    lines = []
+    for block in container.iter_inner_content():
+        if isinstance(block, Table):
+            lines.extend("\t".join(row) for row in docx_rows(block))
+        else:
+            lines.append(block.text)
+    return "\n".join(lines)
+
+
 def _portable_doc(src, tmp, fmt):
     from docx import Document
     if src.suffix.lower() == ".txt":
         text = src.read_text(encoding="utf-8-sig")
     elif src.suffix.lower() == ".docx":
-        doc = Document(src)
-        text = "\n".join(p.text for p in doc.paragraphs)
-        for table in doc.tables:
-            for row in table.rows:
-                text += "\n" + "\t".join(c.text for c in row.cells)
+        text = docx_text(Document(src))
     else:
         raise JobError("此平台的文本重排支持 UTF-8 TXT 和 DOCX 输入")
     if fmt == "docx":

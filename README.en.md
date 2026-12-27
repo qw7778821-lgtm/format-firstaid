@@ -21,3 +21,7 @@ If this helped, a star makes the project easier to find again.
 ---
 
 [Flow Island · 灵境岛](https://github.com/qw7778821-lgtm/flow-island)　·　[Veil · 隐墨](https://github.com/qw7778821-lgtm/veil-desktop)　·　[QW Studio](https://qw7778821-lgtm.github.io/)　·　[MIT](LICENSE)
+
+### DOCX fallback checks
+
+The portable text converter keeps paragraphs and tables in document order. Merged cells emit their contents once. Nested tables become tab-separated text. The PDF fallback also keeps visible hyperlink labels, and the Chinese character check includes tables. Review layout, pagination, pictures and link behavior against the original. The native macOS textutil path is unchanged.

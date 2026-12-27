@@ -68,8 +68,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           sha256sum FormatFirstAid.exe FormatFirstAid-macOS-arm64.zip > SHA256SUMS.txt
-          gh release create v0.3.0 FormatFirstAid.exe FormatFirstAid-macOS-arm64.zip SHA256SUMS.txt \
-            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "格式急救室 0.3.0 · 转轮版" \
+          gh release create v0.3.1 FormatFirstAid.exe FormatFirstAid-macOS-arm64.zip SHA256SUMS.txt \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "格式急救室 0.3.1 · 转轮版" \
             --notes 'Windows x64 下载 FormatFirstAid.exe。Apple 芯片 Mac 下载 FormatFirstAid-macOS-arm64.zip，解压后打开 RadialFirstAid.app。无需安装 Python。
 
           复制文件，按 Ctrl 加数字 1 左边的反引号键呼出转轮，左键转换，右键查看更多。输出在原文件旁。

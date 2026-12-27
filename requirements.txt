@@ -2,7 +2,7 @@
 PySide6-Essentials>=6.7; sys_platform == "win32"
 Pillow>=10.4
 docx2pdf>=0.1.8; sys_platform == "win32"
-python-docx>=1.1
+python-docx>=1.2.0
 pypdf>=4.0
 reportlab>=4.0
 # 可选：想要更高的 PDF→Word 版面还原度，再额外安装（体积较大）
